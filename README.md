@@ -169,14 +169,14 @@ Examples codified under the [`examples`](https://github.com/terraform-aws-module
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5.7 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 6.28 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="provider_aws"></a> [aws](#provider\_aws) | >= 6.28 |
 
 ## Modules
@@ -186,7 +186,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [aws_batch_compute_environment.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/batch_compute_environment) | resource |
 | [aws_batch_job_definition.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/batch_job_definition) | resource |
 | [aws_batch_job_queue.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/batch_job_queue) | resource |
@@ -206,7 +206,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_compute_environments"></a> [compute\_environments](#input\_compute\_environments) | Map of compute environment definitions to create | <pre>map(object({<br/>    name        = optional(string)<br/>    name_prefix = optional(string)<br/>    compute_resources = optional(object({<br/>      allocation_strategy = optional(string)<br/>      bid_percentage      = optional(number)<br/>      desired_vcpus       = optional(number)<br/>      ec2_configuration = optional(list(object({<br/>        image_id_override = optional(string)<br/>        image_type        = optional(string)<br/>      })))<br/>      ec2_key_pair   = optional(string)<br/>      instance_role  = optional(string)<br/>      instance_types = optional(list(string))<br/>      launch_template = optional(object({<br/>        launch_template_id   = optional(string)<br/>        launch_template_name = optional(string)<br/>        version              = optional(string)<br/>      }))<br/>      max_vcpus           = number<br/>      min_vcpus           = optional(number)<br/>      placement_group     = optional(string)<br/>      security_group_ids  = optional(list(string))<br/>      spot_iam_fleet_role = optional(string)<br/>      subnets             = list(string)<br/>      tags                = optional(map(string), {})<br/>      type                = string<br/>    }))<br/>    eks_configuration = optional(object({<br/>      eks_cluster_arn      = string<br/>      kubernetes_namespace = string<br/>    }))<br/>    service_role = optional(string)<br/>    state        = optional(string)<br/>    tags         = optional(map(string), {})<br/>    type         = optional(string, "MANAGED")<br/>    update_policy = optional(object({<br/>      job_execution_timeout_minutes = number<br/>      terminate_jobs_on_update      = optional(bool, false)<br/>    }))<br/>  }))</pre> | `null` | no |
 | <a name="input_create"></a> [create](#input\_create) | Controls if resources should be created (affects nearly all resources) | `bool` | `true` | no |
 | <a name="input_create_instance_iam_role"></a> [create\_instance\_iam\_role](#input\_create\_instance\_iam\_role) | Determines whether a an IAM role is created or to use an existing IAM role | `bool` | `true` | no |
@@ -242,7 +242,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_compute_environments"></a> [compute\_environments](#output\_compute\_environments) | Map of compute environments created and their associated attributes |
 | <a name="output_instance_iam_instance_profile_arn"></a> [instance\_iam\_instance\_profile\_arn](#output\_instance\_iam\_instance\_profile\_arn) | ARN assigned by AWS to the instance profile |
 | <a name="output_instance_iam_instance_profile_id"></a> [instance\_iam\_instance\_profile\_id](#output\_instance\_iam\_instance\_profile\_id) | Instance profile's ID |
